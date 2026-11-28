@@ -18,7 +18,14 @@ section[data-testid="stSidebar"] * {color:#f3f1e9}
 
 st.sidebar.markdown("## VETSCAN **AI**")
 st.sidebar.caption("Veterinary AI · Computer vision · 2026")
-page = st.sidebar.radio("Explore", ["Overview", "Project", "Workflow", "Recorded results", "Image workspace", "About"])
+pages = ["Overview", "Project", "Workflow", "Recorded results", "Image workspace", "About"]
+if "page_nav" not in st.session_state:
+    st.session_state.page_nav = "Overview"
+
+def go_to(destination):
+    st.session_state.page_nav = destination
+
+page = st.sidebar.radio("Explore", pages, key="page_nav")
 
 st.markdown('<div class="hero"><p>VETERINARY AI / COMPUTER VISION / 2026</p><h1>Seeing the cell.<br><em>Supporting the clinical eye.</em></h1><p>An independent project by Danjuma Muhibbah Yunusa</p></div>', unsafe_allow_html=True)
 st.caption("Research and educational prototype — not a diagnostic device or substitute for veterinary clinical judgement.")
@@ -34,11 +41,11 @@ if page == "Overview":
     x,y = st.columns(2)
     with x:
         if st.button("View project details", use_container_width=True):
-            st.session_state["page_jump"] = "Project"
+            go_to("Project")
             st.rerun()
     with y:
         if st.button("Open image workspace", use_container_width=True):
-            st.session_state["page_jump"] = "Image workspace"
+            go_to("Image workspace")
             st.rerun()
     st.markdown("[Open the existing live prototype](https://canine-tumor-detection-6crvpv.v2.appdeploy.ai/)")
 
